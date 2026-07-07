@@ -1,7 +1,7 @@
 {
   "name": "rxjs-orchestrator",
   "description": "Design and write RxJS orchestration code: live search, parallel fan-out, polling, sequential pipelines, retry with backoff, and stream combination — pattern-first, typed, composable",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Hans Schenker",
     "email": "gian.schenker@gmail.com"

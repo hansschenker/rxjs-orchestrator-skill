@@ -1,0 +1,12 @@
+{
+  "name": "rxjs-orchestrator-skill",
+  "private": true,
+  "description": "Dev tooling for the rxjs-orchestrator Claude Code plugin — type-checks the skill's TypeScript templates and examples",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "rxjs": "^7.8.1",
+    "typescript": "^5.5.0"
+  }
+}

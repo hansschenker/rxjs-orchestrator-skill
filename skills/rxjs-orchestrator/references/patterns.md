@@ -335,8 +335,7 @@ item A can be in stage 2 while item B is still in stage 1.
 **Operators:** nested `mergeMap`
 
 ```ts
-import { Observable, from } from 'rxjs'
-import { mergeMap, catchError, of } from 'rxjs/operators'
+import { Observable, from, of, mergeMap, catchError, toArray } from 'rxjs'
 
 export function concurrentPipeline$<T, S, R>(
   items: T[],
@@ -355,6 +354,7 @@ export function concurrentPipeline$<T, S, R>(
       ),
       concurrency,                           // F2: cap outer concurrency
     ),
+    toArray(),                               // collect: Observable<R> → Observable<R[]>
   )
 }
 ```

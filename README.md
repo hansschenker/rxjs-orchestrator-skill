@@ -36,10 +36,26 @@ cp -R skills/rxjs-orchestrator ~/.claude/skills/rxjs-orchestrator
 
 Restart Claude Code. The skill is available on the next session.
 
+## Development
+
+The skill's TypeScript templates and examples are type-checked with `tsc`:
+
+```bash
+npm install
+npm run typecheck
+```
+
+Run this after editing anything under `skills/rxjs-orchestrator/assets/` — every
+shipped `.ts` file must compile clean under `strict`. The `.vue` SFCs and the
+code blocks inside `references/patterns.md` are not covered; when you change a
+pattern, keep the corresponding template/example in sync (the templates are the
+type-checked mirror of the reference patterns).
+
 ## What is in this repo
 
 | Path | What it is |
 |------|------------|
+| `package.json` / `tsconfig.json` | Dev tooling: `npm run typecheck` compiles all templates/examples with `tsc --strict`. |
 | `.claude-plugin/plugin.json` | Plugin manifest — name, version, metadata. |
 | `.claude-plugin/marketplace.json` | Lets this repo double as a plugin marketplace (`@hansschenker`). |
 | `skills/rxjs-orchestrator/SKILL.md` | Skill entry point: the procedure Claude follows. |

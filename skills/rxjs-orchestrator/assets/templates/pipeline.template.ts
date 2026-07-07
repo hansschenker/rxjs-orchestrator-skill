@@ -6,7 +6,8 @@
  * moment it is ready — no waiting for slower siblings. Stage 2 for item A can
  * run while item B is still in stage 1.
  *
- * Replace: ItemType, Stage1Result, Stage2Result, stage1$, stage2$
+ * The factory is generic — Item, S1, S2 are inferred from the stage functions
+ * you pass in. Replace: stage1$, stage2$ in the usage example.
  */
 
 import {
@@ -14,24 +15,18 @@ import {
   mergeMap, catchError, toArray, tap, takeUntil, Subject,
 } from 'rxjs'
 
-// --- Types -------------------------------------------------------------------
-
-type ItemType   = unknown   // the unit of work (e.g. file path, record id)
-type Stage1Result = unknown // output of stage 1 (e.g. review findings)
-type Stage2Result = unknown // output of stage 2 (e.g. verification verdict)
-
 // --- Config ------------------------------------------------------------------
 
 const CONCURRENCY = 5       // F2: cap concurrent stage-1 subscriptions
 
 // --- Stream factory ----------------------------------------------------------
 
-export function concurrentPipeline$(
-  items: ItemType[],
-  stage1: (item: ItemType) => Observable<Stage1Result>,
-  stage2: (s1Result: Stage1Result, originalItem: ItemType) => Observable<Stage2Result>,
+export function concurrentPipeline$<Item, S1, S2>(
+  items: Item[],
+  stage1: (item: Item) => Observable<S1>,
+  stage2: (s1Result: S1, originalItem: Item) => Observable<S2>,
   concurrency = CONCURRENCY,
-): Observable<Stage2Result[]> {
+): Observable<S2[]> {
   return from(items).pipe(
     // Stage 1 — concurrent across items, capped
     mergeMap(
@@ -51,7 +46,7 @@ export function concurrentPipeline$(
           // F1: failed items return null and are filtered later
           catchError(err => {
             console.error('[pipeline] item failed:', item, err)
-            return of(null as unknown as Stage2Result)
+            return of(null as unknown as S2)
           }),
         )
       },
