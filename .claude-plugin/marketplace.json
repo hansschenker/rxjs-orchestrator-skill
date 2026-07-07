@@ -1,0 +1,16 @@
+{
+  "name": "hansschenker",
+  "description": "Hans Schenker's Claude Code plugins — RxJS orchestration patterns",
+  "owner": {
+    "name": "Hans Schenker",
+    "email": "gian.schenker@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "rxjs-orchestrator",
+      "source": "./",
+      "description": "Design and write RxJS orchestration code: live search, parallel fan-out, polling, sequential pipelines, retry with backoff, and stream combination — pattern-first, typed, composable",
+      "version": "0.1.0"
+    }
+  ]
+}

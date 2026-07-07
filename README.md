@@ -18,9 +18,20 @@ retry, sequential pipeline — and Claude will:
 
 ## Install
 
+### As a plugin (recommended)
+
+```bash
+claude plugin marketplace add hansschenker/rxjs-orchestrator-skill
+claude plugin install rxjs-orchestrator@hansschenker
+```
+
+Restart Claude Code. The skill triggers automatically on RxJS orchestration requests, or invoke it explicitly with `/rxjs-orchestrator`.
+
+### Manual copy (alternative)
+
 ```bash
 mkdir -p ~/.claude/skills
-cp -R rxjs-orchestrator-skill ~/.claude/skills/rxjs-orchestrator
+cp -R skills/rxjs-orchestrator ~/.claude/skills/rxjs-orchestrator
 ```
 
 Restart Claude Code. The skill is available on the next session.
@@ -29,16 +40,18 @@ Restart Claude Code. The skill is available on the next session.
 
 | Path | What it is |
 |------|------------|
-| `SKILL.md` | Skill entry point: the procedure Claude follows. |
-| `references/api-reference.md` | Every operator you'll reach for, grouped by purpose. |
-| `references/patterns.md` | **Part A** — four foundational patterns (error, concurrency, subscription, logging). **Part B** — 10 use-case patterns with runnable TypeScript. |
-| `assets/templates/` | Three starter files: `switchmap`, `pipeline`, `loop`. |
-| `assets/examples/live-search.ts` | Generic live search factory — `switchMap` + debounce. |
-| `assets/examples/parallel-fetch.ts` | Parallel fan-out with concurrency cap — `mergeMap` + `toArray`. |
-| `assets/examples/polling.ts` | Polling with stop condition — `timer` + `switchMap` + `takeWhile`. |
-| `assets/examples/product-search.ts` | Live search with DOM wiring and teardown function. |
-| `assets/examples/product-search.html` | Standalone demo with RxJS via CDN and live stream log panel. |
-| `assets/examples/ProductSearch.vue` | **VitePress-ready Vue 3 SFC** — drop into `.vitepress/components/` and use as `<ProductSearch />` in any `.md` page. |
+| `.claude-plugin/plugin.json` | Plugin manifest — name, version, metadata. |
+| `.claude-plugin/marketplace.json` | Lets this repo double as a plugin marketplace (`@hansschenker`). |
+| `skills/rxjs-orchestrator/SKILL.md` | Skill entry point: the procedure Claude follows. |
+| `skills/rxjs-orchestrator/references/api-reference.md` | Every operator you'll reach for, grouped by purpose. |
+| `skills/rxjs-orchestrator/references/patterns.md` | **Part A** — four foundational patterns (error, concurrency, subscription, logging). **Part B** — 10 use-case patterns with runnable TypeScript. |
+| `skills/rxjs-orchestrator/assets/templates/` | Three starter files: `switchmap`, `pipeline`, `loop`. |
+| `skills/rxjs-orchestrator/assets/examples/live-search.ts` | Generic live search factory — `switchMap` + debounce. |
+| `skills/rxjs-orchestrator/assets/examples/parallel-fetch.ts` | Parallel fan-out with concurrency cap — `mergeMap` + `toArray`. |
+| `skills/rxjs-orchestrator/assets/examples/polling.ts` | Polling with stop condition — `timer` + `switchMap` + `takeWhile`. |
+| `skills/rxjs-orchestrator/assets/examples/product-search.ts` | Live search with DOM wiring and teardown function. |
+| `skills/rxjs-orchestrator/assets/examples/product-search.html` | Standalone demo with RxJS via CDN and live stream log panel. |
+| `skills/rxjs-orchestrator/assets/examples/ProductSearch.vue` | **VitePress-ready Vue 3 SFC** — drop into `.vitepress/components/` and use as `<ProductSearch />` in any `.md` page. |
 
 ## The two core questions
 
